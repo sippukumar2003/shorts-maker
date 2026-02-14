@@ -1,61 +1,43 @@
-
 <!DOCTYPE html>
 <html>
 <head>
-  <title>My Shorts Maker</title>
-  <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.2/dist/ffmpeg.min.js"></script>
+<title>My Shorts Maker</title>
+<style>
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-family: sans-serif;
+  text-align: center;
+  padding-top: 50px;
+}
+.box {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 15px;
+  display: inline-block;
+}
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #667eea;
+  color: white;
+  border-radius: 10px;
+  font-size: 16px;
+}
+</style>
 </head>
 
-<body style="text-align:center;font-family:sans-serif">
+<body>
 
-<h2>🎬 Free Shorts Maker</h2>
+<h1>🎬 My Shorts Maker Website</h1>
 
-<input type="file" id="videoInput" accept="video/*">
-<br><br>
-<button onclick="convertVideo()">Convert to 60s Short</button>
+<div class="box">
+<input type="file"><br><br>
+<button>Convert to Short</button>
+</div>
 
-<p id="status"></p>
-<a id="downloadLink" style="display:none">Download Short</a>
-
-<script>
-const { createFFmpeg, fetchFile } = FFmpeg;
-const ffmpeg = createFFmpeg({ log: true });
-
-async function convertVideo() {
-    const fileInput = document.getElementById('videoInput');
-    if (!fileInput.files.length) {
-        alert("Please select a video file first.");
-        return;
-    }
-
-    document.getElementById("status").innerText = "Loading engine...";
-
-    if (!ffmpeg.isLoaded()) await ffmpeg.load();
-
-    const file = fileInput.files[0];
-    ffmpeg.FS('writeFile', 'input.mp4', await fetchFile(file));
-
-    document.getElementById("status").innerText = "Processing video...";
-
-    await ffmpeg.run(
-        '-i', 'input.mp4',
-        '-t', '60',
-        '-vf', 'scale=1080:1920,setsar=1:1',
-        'output.mp4'
-    );
-
-    const data = ffmpeg.FS('readFile', 'output.mp4');
-    const videoURL = URL.createObjectURL(new Blob([data.buffer], { type: 'video/mp4' }));
-
-    const downloadLink = document.getElementById('downloadLink');
-    downloadLink.href = videoURL;
-    downloadLink.download = "short.mp4";
-    downloadLink.style.display = "block";
-    downloadLink.innerText = "⬇ Download Short";
-
-    document.getElementById("status").innerText = "Done ✅";
-}
-</script>
+<p>Website created by Sippu ✅</p>
 
 </body>
 </html>
