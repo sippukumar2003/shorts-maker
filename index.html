@@ -1,43 +1,96 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>My Shorts Maker</title>
-<style>
-body {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  font-family: sans-serif;
-  text-align: center;
-  padding-top: 50px;
-}
-.box {
-  background: white;
-  color: black;
-  padding: 20px;
-  border-radius: 15px;
-  display: inline-block;
-}
-button {
-  padding: 10px 20px;
-  border: none;
-  background: #667eea;
-  color: white;
-  border-radius: 10px;
-  font-size: 16px;
-}
-</style>
+  <title>YouTube Shorts Maker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+    }
+
+    .box {
+      background: white;
+      color: black;
+      padding: 20px;
+      margin: 50px auto;
+      width: 300px;
+      border-radius: 10px;
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #667eea;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #5a67d8;
+    }
+
+    iframe {
+      margin-top: 20px;
+      width: 300px;
+      height: 500px;
+      border-radius: 10px;
+    }
+  </style>
 </head>
 
 <body>
 
-<h1>🎬 My Shorts Maker Website</h1>
+<h1>🎬 YouTube Shorts Maker</h1>
 
 <div class="box">
-<input type="file"><br><br>
-<button>Convert to Short</button>
+
+  <input type="text" id="ytlink" placeholder="Paste YouTube link here">
+
+  <br>
+
+  <button onclick="loadVideo()">Load Shorts</button>
+
+  <div id="result"></div>
+
 </div>
 
 <p>Website created by Sippu ✅</p>
+
+<script>
+
+function loadVideo() {
+
+  var link = document.getElementById("ytlink").value;
+
+  var videoId = link.split("v=")[1];
+
+  if(videoId){
+
+    var embed = `
+    <iframe src="https://www.youtube.com/embed/${videoId}" allowfullscreen></iframe>
+    `;
+
+    document.getElementById("result").innerHTML = embed;
+
+  } else {
+
+    alert("Please enter valid YouTube link");
+
+  }
+
+}
+
+</script>
 
 </body>
 </html>
